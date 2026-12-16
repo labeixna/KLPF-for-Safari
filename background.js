@@ -1970,9 +1970,13 @@ chrome.storage.onChanged.addListener(async (changes, area) => {
 /**
  * コンテキストメニューがクリックされたときに実行される。
  */
+chrome.action.onClicked.addListener(() => {
+    chrome.tabs.create({ url: chrome.runtime.getURL('setting/options.html') });
+});
+
 chrome.contextMenus.onClicked.addListener((info) => {
     if (info.menuItemId === CONTEXT_MENU_ID) {
-        chrome.tabs.create({ url: "setting/options.html" });
+        chrome.tabs.create({ url: chrome.runtime.getURL('setting/options.html') });
     }
 });
 

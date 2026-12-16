@@ -1,19 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "KLPF",
-  "description": "KOGAKUIN UNIVERSITY - Learning Management System Plugin Framework : https://sayutim.github.io/KLPF/",
+  "name": "KLPF for Safari",
+  "description": "工学院大学 KU-LMS 用拡張機能 KLPF の非公式 Safari 移植版",
   "version": "4.5.1",
   "permissions": [
     "tabs",
     "storage",
     "scripting",
-    "offscreen",
     "contextMenus",
     "alarms"
   ],
   "background": {
-    "service_worker": "background.js",
-    "type": "module"
+    "page": "background.html"
   },
   "host_permissions": [
     "https://study.ns.kogakuin.ac.jp/*",
@@ -114,5 +112,13 @@
         "https://study.ns.kogakuin.ac.jp/*"
       ]
     }
-  ]
+  ],
+  "action": {
+    "default_title": "KLPF 設定",
+    "default_icon": {
+      "16": "icon/icon16.png",
+      "48": "icon/icon48.png",
+      "128": "icon/icon128.png"
+    }
+  }
 }

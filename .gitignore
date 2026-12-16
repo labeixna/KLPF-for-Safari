@@ -3,3 +3,8 @@ node_modules/
 
 # ローカルのブラウザ操作データはセッションURLや画像を含むため公開しない。
 .playwright-cli/
+
+.DS_Store
+xcuserdata/
+DerivedData/
+*.xcuserstate

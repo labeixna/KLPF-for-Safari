@@ -9,7 +9,10 @@
  * attendance-utilsとform-utilsを先に読み込む。認証画面の操作やネットワーク通信は担当しない。
  */
 
-(function initializeKuportParser() {
+import '../features/modules/attendance-utils.js';
+import '../features/modules/form-utils.js';
+
+export const parseDocumentRequest = (function initializeKuportParser() {
     'use strict';
 
     const attendanceUtils = globalThis.KLPFAttendanceUtils;
@@ -21,7 +24,7 @@
 
     const { normalizeText, parseAttendanceRecords } = attendanceUtils;
     const { resolveFormAction, serializeFormEntries } = formUtils;
-    const MESSAGE_TARGET = 'kuport-parser';
+
     const ATTENDANCE_FORM_ID = 'funcForm';
     const ATTENDANCE_TERM_SELECT_ID = 'funcForm:kaikoNendoGakki_input';
     const MENU_FORM_ID = 'menuForm';
@@ -792,16 +795,8 @@
         'parse-bulletin-detail-response': message => parseBulletinDetailResponse(message.html),
     });
 
-    chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-        if (message.target !== MESSAGE_TARGET) return false;
-
-        try {
-            const handler = MESSAGE_HANDLERS[message.type];
-            if (!handler) throw new Error('未対応の解析要求です。');
-            sendResponse({ success: true, data: handler(message) });
-        } catch (error) {
-            sendResponse({ success: false, error: error.message });
-        }
-        return false;
-    });
+    return (type, payload) => {
+        if (!Object.hasOwn(MESSAGE_HANDLERS, type)) throw new Error('未対応の解析要求です。');
+        return MESSAGE_HANDLERS[type](payload);
+    };
 })();

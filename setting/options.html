@@ -198,7 +198,7 @@ options.cssとmain.jsを読み込み、機能定義に対応した入力要素�
                             <span class="slider"></span>
                         </label>
                     </div>
-                    <div class="switch-container" data-feature-key="attendanceRateDisplay" title="ブラウザ起動後に初めてKU-LMSホームを開いたとき、または更新が押されたときに、KU-PORTから各授業の出席率と最後に教室のカードリーダーにカードをタッチした日を取得して授業カードへ表示します。タブでKU-PORTが開いている場合や取得処理と競合する場合は安全のため処理を中断します。また、更新処理は30秒間のクールタイムがあり、30秒以内に連続して更新することはできません。データ取得処理のため、KU-PORTへアクセスする際にChromeの新しいウィンドウが一時的に生成されます。また、この機能を利用するには、機能「自動ログイン」の有効化が必須です。">
+                    <div class="switch-container" data-feature-key="attendanceRateDisplay" title="ブラウザ起動後に初めてKU-LMSホームを開いたとき、または更新が押されたときに、KU-PORTから各授業の出席率と最後に教室のカードリーダーにカードをタッチした日を取得して授業カードへ表示します。タブでKU-PORTが開いている場合や取得処理と競合する場合は安全のため処理を中断します。また、更新処理は30秒間のクールタイムがあり、30秒以内に連続して更新することはできません。データ取得処理のため、KU-PORTへアクセスする際にSafariの新しいウィンドウが一時的に生成されます。また、この機能を利用するには、機能「自動ログイン」の有効化が必須です。">
                         <div class="switch-copy"><span class="switch-label">出席率表示</span><span class="feature-recommended">推奨</span></div>
                         <label class="switch">
                             <input type="checkbox" id="attendance-rate-display">
@@ -407,7 +407,7 @@ options.cssとmain.jsを読み込み、機能定義に対応した入力要素�
         <div class="modal-content attendance-consent-modal-content" role="dialog" aria-modal="true" aria-labelledby="attendance-consent-title">
             <h2 id="attendance-consent-title">出席率表示を有効にしますか？</h2>
             <p>
-                この機能は、ブラウザの起動後、初めてKU-LMSを開いたとき、または「出席状況」の更新ボタンを押したときに、出席情報を取得するためバックグラウンドでKU-PORTへアクセスします。アクセス時にはChromeの新しいウィンドウが一時的に生成されます。KU-PORTがすでに開かれている場合や、通信中にKU-PORTが開かれた場合は処理を中断します。
+                この機能は、ブラウザの起動後、初めてKU-LMSを開いたとき、または「出席状況」の更新ボタンを押したときに、出席情報を取得するためバックグラウンドでKU-PORTへアクセスします。アクセス時にはSafariの新しいウィンドウが一時的に生成されます。KU-PORTがすでに開かれている場合や、通信中にKU-PORTが開かれた場合は処理を中断します。
             </p>
             <div class="backup-modal-actions">
                 <button type="button" id="attendance-consent-cancel" class="backup-action-button backup-action-button-secondary">キャンセル</button>

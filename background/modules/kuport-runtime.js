@@ -8,11 +8,7 @@
  */
 import { createFormBody } from './kuport-form.js';
 
-const KUPORT_PARSER_PATH = 'offscreen/kuportParser.html';
-let creatingKuportParser = null;
-let closingKuportParser = null;
-// 3機能で解析用ドキュメントを共有するため、解析要求が残る間は終了させない。
-let activeParserRequests = 0;
+import { parseDocumentRequest } from '../../offscreen/kuportParser.js';
 
 /**
  * URLのホストがKu-Portか判定する。不正なURLは対象外とする。
@@ -90,74 +86,11 @@ export function createKuportHeaders(partial = true) {
     return headers;
 }
 
-/**
- * 解析用の非表示ドキュメントを用意する。作成・終了中の処理とは重複させない。
- * @returns {Promise<void>} 処理の完了を待つPromise。
- */
-export async function ensureKuportParser() {
-    // 前のジョブの終了と次のジョブの開始が重なるため、解析用ドキュメントの終了を待つ。
-    if (closingKuportParser) await closingKuportParser;
-    const documentUrl = chrome.runtime.getURL(KUPORT_PARSER_PATH);
-    const contexts = await chrome.runtime.getContexts({
-        contextTypes: ['OFFSCREEN_DOCUMENT'],
-        documentUrls: [documentUrl],
-    });
-    if (contexts.length > 0) return;
-
-    if (!creatingKuportParser) {
-        creatingKuportParser = chrome.offscreen.createDocument({
-            url: KUPORT_PARSER_PATH,
-            reasons: ['DOM_PARSER'],
-            justification: 'Ku-Portの出席表・シラバス・掲示板HTMLを画面へ表示せず解析するため',
-        }).finally(() => {
-            creatingKuportParser = null;
-        });
-    }
-    await creatingKuportParser;
-}
-
-/**
- * 共通の非表示ドキュメントへ解析を依頼し、結果を返す。解析失敗時は例外を投げる。
- * @param {string} type - 非表示ドキュメントへ依頼する解析種別。
- * @param {object} payload - 指定した解析処理へ渡す応答データ。
- * @param {string} payload.html - 解析対象のHTMLまたはJSF部分応答。
- * @param {string} [payload.baseUrl] - フォームの相対送信先を解決する基準URL。
- * @returns {Promise<object|object[]>} 解析種別に対応するフォーム・記録・表示項目などのデータ。
- * @throws {Error} 非表示ドキュメントの準備、メッセージ送信、HTML解析に失敗した場合。
- */
+// Safari のイベントページには DOMParser があり、別の文書を開く必要がない。
+export async function ensureKuportParser() {}
+export async function closeKuportParser() {}
 export async function parseKuportDocument(type, payload) {
-    activeParserRequests += 1;
-    try {
-        await ensureKuportParser();
-        const response = await chrome.runtime.sendMessage({
-            ...payload,
-            target: 'kuport-parser',
-            type,
-        });
-        if (!response?.success) {
-            throw new Error(response?.error || 'Ku-portのHTMLを解析できませんでした。');
-        }
-        return response.data;
-    } finally {
-        activeParserRequests -= 1;
-    }
-}
-
-/**
- * 解析要求がない場合に非表示ドキュメントを閉じ、次の作成と競合しないよう終了処理を共有する。
- * @returns {Promise<void>} 終了処理の完了。解析中は終了せずに返る。
- */
-export async function closeKuportParser() {
-    if (activeParserRequests > 0) return;
-    if (closingKuportParser) return closingKuportParser;
-    closingKuportParser = Promise.resolve().then(async () => {
-        if (creatingKuportParser) await creatingKuportParser;
-        if (activeParserRequests > 0) return;
-        await chrome.offscreen.closeDocument();
-    }).catch(() => {
-        // 解析用ドキュメントが存在しないか、Chrome側ですでに閉じられている。
-    }).finally(() => { closingKuportParser = null; });
-    return closingKuportParser;
+    return parseDocumentRequest(type, payload);
 }
 
 /**
