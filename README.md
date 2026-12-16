@@ -20,9 +20,9 @@ Mac の Safari 向けの開発版です。どちらか一方を選んでくだ�
 **一時版は Safari を終了するか、インストールから24時間経つと、早い方の時点で削除されます。** 再度使う場合は同じ ZIP を追加し直してください。
 
 1. 上の **一時インストール用 ZIP**（`KLPF-for-Safari-Temporary.zip`）を保存します。自動で展開された場合は、直下に `manifest.json` があるフォルダを使えます。
-2. Safari の「設定」→「デベロッパ」を開きます。タブがない場合は「詳細」で「Web デベロッパ用の機能を表示」をオンにします。
+2. Safari の「設定」→「デベロッパ」を開きます。タブがない場合は「詳細」で「ウェブデベロッパ用の機能を表示」をオンにします。
 3. 「一時的な機能拡張を追加…」（Add Temporary Extension…）をクリックし、認証が求められたら内容を確認します。ダウンロードした ZIP または展開したフォルダを選択します。
-4. 「拡張機能」の一時リストに **KLPF for Safari** が追加されたら、[サイトへのアクセスを許可](#safari-で有効にする)します。
+4. 「機能拡張」の一時リストに **KLPF for Safari** が追加されたら、[サイトへのアクセスを許可](#safari-で有効にする)します。
 
 一時追加の項目がない環境では、次の Xcode 版を利用してください。[Apple の一時インストール手順](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)も参照できます。
 
@@ -53,7 +53,7 @@ Mac と Xcode、署名に使う Apple Account と Team を用意します。プ�
 
 ### Safari で有効にする
 
-1. Safari のメニューから「Safari」→「設定…」（⌘,）→「拡張機能」を開きます。
+1. Safari のメニューから「Safari」→「設定…」（⌘,）→「機能拡張」を開きます。
 2. 一覧の **KLPF for Safari** にチェックを入れます。
 3. [KU-LMS](https://study.ns.kogakuin.ac.jp/) を開き、KLPF のサイトへのアクセスを許可します。すでにページを開いていた場合は ⌘R で再読み込みします。
 4. まずは大学のアカウントで手動ログインし、ホームの歯車メニューに「KLPF 設定」があるか確認してください。
@@ -239,23 +239,23 @@ KU-LMS上の要素を選択して、文字色・背景色・枠線色を個別�
 
 ## 更新方法
 
-**一時版**は [Safari 版の Releases](https://github.com/labeixna/KLPF-for-Safari/releases) から新しい `KLPF-for-Safari-Temporary.zip` を取得します。古い一時版が残っている場合は Safari の「拡張機能」で削除し、新しい ZIP を追加してください。
+**一時版**は [Safari 版の Releases](https://github.com/labeixna/KLPF-for-Safari/releases) から新しい `KLPF-for-Safari-Temporary.zip` を取得します。古い一時版が残っている場合は Safari の「機能拡張」で削除し、新しい ZIP を追加してください。
 
 **Xcode 版**は以下の手順で更新します。一時版から切り替える場合は、先に一時版を削除してください。設定が引き継がれるかは未確認です。
 
 1. 必要に応じて設定をエクスポートし、安全な場所に保存します。
 2. [最新の ZIP](https://github.com/labeixna/KLPF-for-Safari/archive/refs/heads/main.zip) を新しいフォルダに展開します。Git で管理している場合は手元の変更を確認してから最新版を取り込みます。
 3. 更新したフォルダの `Safari/KLPF.xcodeproj` を開き、前回と同じ Team と Bundle Identifier を指定します。識別子を変更していた場合は `ViewController.swift` の値も確認してください。
-4. 実行対象を KLPF にして ⌘R を押し、Safari の「拡張機能」で有効化とサイトへの許可を確認してから KU-LMS を再読み込みします。
+4. 実行対象を KLPF にして ⌘R を押し、Safari の「機能拡張」で有効化とサイトへの許可を確認してから KU-LMS を再読み込みします。
 
-しばらく使わないときは Safari の「設定」→「拡張機能」でチェックを外します。削除するときは、Xcode の「Products」で KLPF.app を右クリックして「Show in Finder」を選び、該当するアプリをゴミ箱に移します。
+しばらく使わないときは Safari の「設定」→「機能拡張」でチェックを外します。削除するときは、Xcode の「Products」で KLPF.app を右クリックして「Show in Finder」を選び、該当するアプリをゴミ箱に移します。
 
 ## 動作確認の状況
 
 | 環境 | 確認できたこと |
 | --- | --- |
 | macOS 27.2.1、Xcode 27.2 | GitHub のソース ZIP から Team を指定して Debug ビルドと自動署名を確認。別途 Release ビルド、署名検証、JavaScript の静的検査も実施 |
-| 一時的な WebKit テスト環境 | バックグラウンドページと設定画面の読み込み、8 本の動的スクリプトの登録、サンプル HTML のシラバス解析 |
+| WebKit テスト環境 | ZIP と展開したフォルダを個別に読み込み、バックグラウンドページと設定画面の読み込み、8 本の動的スクリプトの登録、サンプル HTML のシラバス解析 |
 
 Xcode の最小 OS 設定は macOS 15 です。旧バージョンでの動作、Safari 本体での有効化、大学の実際の認証や各ページでの操作、Google Meet・GAS・Webhook 連携は未検証です。
 
