@@ -6,29 +6,25 @@ SAYU 氏の [KLPF（Ku-LMS Plugin Framework）](https://github.com/SAYUTIM/KLPF)
 
 [導入方法](#導入方法) ・ [設定の開き方](#設定の開き方) ・ [機能一覧](#機能一覧) ・ [困ったとき](#困ったとき) ・ [更新方法](#更新方法) ・ [開発者向け](#開発者向け)
 
-> [!IMPORTANT]
-> **現在は開発版です。** [Safari 版の Releases](https://github.com/labeixna/KLPF-for-Safari/releases) に一般配布用のアプリはまだありません。GitHub の「Code」→「Download ZIP」で入手できるのはソースコードです。初めてこのページから試す方は [Xcode でアプリを作る](#xcode-でアプリを作る) に進んでください。
+**自分の Mac でビルドして使う開発版です。** [ソースコード（ZIP）をダウンロード](https://github.com/labeixna/KLPF-for-Safari/archive/refs/heads/main.zip)し、Xcode でアプリを作って Safari で有効にします。ビルド済みアプリの配布は行っていません。
 
 ## 導入方法
 
-Mac の Finder では **KLPF.app**、Safari の「拡張機能」では **KLPF for Safari** という名前で表示されます。アプリに Safari 用の拡張機能が入っています。iPhone・iPad 用のアプリはこのリポジトリに含まれていません。
+### 用意するもの
 
-### KLPF.app が手元にある場合
+- **Mac と Safari**。プロジェクトの最小 OS 設定は macOS 15 です。実際に確認した環境は[動作確認の状況](#動作確認の状況)をご覧ください。iPhone・iPad は対象外です。
+- **Xcode**。このプロジェクトは Xcode 27.2 で作成しました。
+- **Xcode で署名に使う Apple Account と Team**。以下では開発用の証明書を使って署名する手順を紹介します。
 
-自分の Mac で実行できる署名付きの開発版をお持ちの方向けです。開発用署名のアプリは別の Mac では起動できない場合があります。
-
-1. ZIP で受け取った場合はダブルクリックして展開し、中に **KLPF.app** があることを確認します。
-2. Finder で **KLPF.app** を「アプリケーション」フォルダに移動して、ダブルクリックします。
-3. アプリの「Safariの設定を開いて終了」をクリックします。アプリのウィンドウが閉じても、そのまま次へ進めます。
-4. [Safari で有効にする](#safari-で有効にする) の手順に進みます。利用中はアプリを「アプリケーション」に残してください。
+ZIP から始める場合、Git や Node.js のインストール、ターミナルでの操作は不要です。
 
 ### Xcode でアプリを作る
 
-1. Mac に Xcode を用意し、[Safari 版のソースコードをダウンロード](https://github.com/labeixna/KLPF-for-Safari/archive/refs/heads/main.zip)して展開します。
-2. 展開したフォルダの中で **Safari → KLPF.xcodeproj** を開きます。プロジェクトは上の階層にあるファイルも使うため、Safari フォルダだけを移動するとビルドできません。
-3. Xcode 左側で青い KLPF プロジェクトを選びます。「TARGETS」の **KLPF** と **KLPF Extension** の両方で「Signing & Capabilities」を開き、同じ Team を選択します。
-4. 実行対象を **KLPF**、実行先を **My Mac** にして、⌘R で起動します。
-5. KLPF のウィンドウから「Safariの設定を開いて終了」をクリックします。
+1. **ソースコードを開きます。** [このリポジトリの ZIP](https://github.com/labeixna/KLPF-for-Safari/archive/refs/heads/main.zip) を展開し、`KLPF-for-Safari-main` → `Safari` → **`KLPF.xcodeproj`** をダブルクリックします。上の階層にあるファイルも使うため、展開したフォルダは丸ごと残してください。
+2. **署名に使うアカウントを確認します。** 初めて Xcode を使う場合は「Xcode」→「Settings」→「Accounts」または「Apple Accounts」で Apple Account を追加します。すでに Team を選べる場合は次へ進みます。
+3. **2か所で同じ Team を選びます。** 左側の青い KLPF プロジェクトをクリックし、「TARGETS」の **KLPF** と **KLPF Extension** を順に選びます。それぞれ「Signing & Capabilities」で「Automatically manage signing」をオンにし、同じ Team を選びます。
+4. **⌘R でビルドして起動します。** Xcode 上部の実行対象を **KLPF**、実行先を **My Mac** にして「Product」→「Run」を選びます。初回はビルドが終わるまで待ちます。
+5. **Safari の設定を開きます。** KLPF のウィンドウが表示されたら「Safariの設定を開いて終了」をクリックします。KLPF.app には Safari 拡張機能が入っています。ウィンドウが閉じたら [Safari で有効にする](#safari-で有効にする) に進みます。
 
 <details>
 <summary>署名時に Bundle Identifier の変更を求められた場合</summary>
@@ -220,7 +216,9 @@ KU-LMS上の要素を選択して、文字色・背景色・枠線色を個別�
 | 症状 | 確認すること |
 | --- | --- |
 | ZIP を開いてもアプリがない | `manifest.json` や `Safari` フォルダがあればソースコードです。[Xcode の手順](#xcode-でアプリを作る)に進んでください。 |
-| Safari の拡張機能一覧に出ない | KLPF.app を一度起動してから設定を開き直します。自分でビルドした場合は、両ターゲットの署名と識別子を確認してください。 |
+| ファイルが見つからずビルドできない | ZIP 全体をもう一度展開し、フォルダ構成を変えずに中の `Safari/KLPF.xcodeproj` を開いてください。 |
+| 以前は使えたのに一覧から消えた | Xcode のビルド出力を削除すると、その中の KLPF.app も消えます。同じプロジェクトを ⌘R で再度ビルドして起動します。 |
+| Safari の拡張機能一覧に出ない | KLPF.app を一度起動してから設定を開き直します。両ターゲットで同じ Team を選んだか、署名のエラーが出ていないかを確認してください。[Apple の実行ガイド](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)も参照してください。 |
 | KLPF の設定は開くのにホームが変わらない | Safari で KU-LMS へのアクセスが許可されているか、KLPF の一括スイッチと個別のスイッチが両方オンかを確認し、ホームを再読み込みします。 |
 | 自動ログインが止まった | 手動でログインできることと登録内容を確認します。自動送信の上限に達していた場合は、修正後に自動ログインをオフ→オンにします。連携機能も再度オンにしてください。 |
 | シラバスのボタンがない | 今年度の曜日が決まっている科目か、自動ログインとシラバス表示が有効かを確認します。 |
@@ -234,16 +232,17 @@ KU-LMS上の要素を選択して、文字色・背景色・枠線色を個別�
 設定画面やホームにある更新案内には本家 Chrome 版へのリンクが含まれます。Safari 版の更新は[このリポジトリの変更履歴](https://github.com/labeixna/KLPF-for-Safari/commits/main/)で確認してください。
 
 1. 必要に応じて設定をエクスポートし、安全な場所に保存します。
-2. Xcode で導入した場合は最新版のソースを取得し、前回と同じ Team と Bundle Identifier でビルドして起動します。
-3. Safari の「拡張機能」で有効化とサイトへの許可を確認し、KU-LMS を再読み込みします。
+2. [最新の ZIP](https://github.com/labeixna/KLPF-for-Safari/archive/refs/heads/main.zip) を新しいフォルダに展開します。Git で管理している場合は手元の変更を確認してから最新版を取り込みます。
+3. 更新したフォルダの `Safari/KLPF.xcodeproj` を開き、前回と同じ Team と Bundle Identifier を指定します。識別子を変更していた場合は `ViewController.swift` の値も確認してください。
+4. 実行対象を KLPF にして ⌘R を押し、Safari の「拡張機能」で有効化とサイトへの許可を確認してから KU-LMS を再読み込みします。
 
-しばらく使わないときは Safari の「設定」→「拡張機能」でチェックを外します。削除するときは、Finder でインストールした KLPF.app をゴミ箱に移します。
+しばらく使わないときは Safari の「設定」→「拡張機能」でチェックを外します。削除するときは、Xcode の「Products」で KLPF.app を右クリックして「Show in Finder」を選び、該当するアプリをゴミ箱に移します。
 
 ## 動作確認の状況
 
 | 環境 | 確認できたこと |
 | --- | --- |
-| macOS 27.2.1、Xcode 27.2 | Release ビルド、開発用署名の検証、JavaScript の静的検査 |
+| macOS 27.2.1、Xcode 27.2 | GitHub のソース ZIP から Team を指定して Debug ビルドと自動署名を確認。別途 Release ビルド、署名検証、JavaScript の静的検査も実施 |
 | 一時的な WebKit テスト環境 | バックグラウンドページと設定画面の読み込み、8 本の動的スクリプトの登録、サンプル HTML のシラバス解析 |
 
 Xcode の最小 OS 設定は macOS 15 です。旧バージョンでの動作、Safari 本体での有効化、大学の実際の認証や各ページでの操作、Google Meet・GAS・Webhook 連携は未検証です。
@@ -513,7 +512,7 @@ Google Apps Script 連携用です。<br>
 
 ### `docs/` フォルダ
 
-本家の紹介サイト、プライバシーポリシー、利用規約、TOTP 設定ガイドのソースを収録しています。Safari 版の配布状況はこの README を参照してください。
+本家の紹介サイト、プライバシーポリシー、利用規約、TOTP 設定ガイドのソースを収録しています。Safari 版の導入方法はこの README を参照してください。
 
 ### `icon/` フォルダ
 
