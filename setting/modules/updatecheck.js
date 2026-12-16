@@ -32,10 +32,10 @@ async function getCurrentVersion() {
 export async function checkForUpdates() {
     try {
         // GitHubから最新のリリース情報を取得
-        const response = await fetch('https://api.github.com/repos/SAYUTIM/KLPF/releases/latest');
+        const response = await fetch('https://api.github.com/repos/labeixna/KLPF-for-Safari/releases?per_page=1');
         if (!response.ok) throw new Error('最新のリリース情報の取得に失敗しました');
-        const latestRelease = await response.json();
-        const latestVersionString = latestRelease.tag_name; // 例: "v4.1.3"
+        const [latestRelease] = await response.json();
+        const latestVersionString = latestRelease?.tag_name; // 例: "v4.1.3"
 
         // 現在インストールされているバージョンを取得
         const currentVersionString = await getCurrentVersion(); // 例: "4.1.3"

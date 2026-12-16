@@ -6,19 +6,29 @@ SAYU 氏の [KLPF（Ku-LMS Plugin Framework）](https://github.com/SAYUTIM/KLPF)
 
 [導入方法](#導入方法) ・ [設定の開き方](#設定の開き方) ・ [機能一覧](#機能一覧) ・ [困ったとき](#困ったとき) ・ [更新方法](#更新方法) ・ [開発者向け](#開発者向け)
 
-**自分の Mac でビルドして使う開発版です。** [ソースコード（ZIP）をダウンロード](https://github.com/labeixna/KLPF-for-Safari/archive/refs/heads/main.zip)し、Xcode でアプリを作って Safari で有効にします。ビルド済みアプリの配布は行っていません。
-
 ## 導入方法
 
-### 用意するもの
+Mac の Safari 向けの開発版です。どちらか一方を選んでください。両方を同時に有効にすると、同じ機能が二重に動く可能性があります。
 
-- **Mac と Safari**。プロジェクトの最小 OS 設定は macOS 15 です。実際に確認した環境は[動作確認の状況](#動作確認の状況)をご覧ください。iPhone・iPad は対象外です。
-- **Xcode**。このプロジェクトは Xcode 27.2 で作成しました。
-- **Xcode で署名に使う Apple Account と Team**。以下では開発用の証明書を使って署名する手順を紹介します。
+| 目的 | ダウンロード | 使い方 |
+| --- | --- | --- |
+| まず試す | [一時インストール用 ZIP](https://github.com/labeixna/KLPF-for-Safari/releases/download/v4.5.1-safari.1/KLPF-for-Safari-Temporary.zip) | [Safari で直接読み込む](#safari-で直接読み込む)。Xcode 不要 |
+| 普段使いする | [ソースコード一式](https://github.com/labeixna/KLPF-for-Safari/archive/refs/heads/main.zip) | [Xcode でアプリを作る](#xcode-でアプリを作る)。署名用の Team を選んで ⌘R |
 
-ZIP から始める場合、Git や Node.js のインストール、ターミナルでの操作は不要です。
+### Safari で直接読み込む
+
+**一時版は Safari を終了するか、インストールから24時間経つと、早い方の時点で削除されます。** 再度使う場合は同じ ZIP を追加し直してください。
+
+1. 上の **一時インストール用 ZIP**（`KLPF-for-Safari-Temporary.zip`）を保存します。自動で展開された場合は、直下に `manifest.json` があるフォルダを使えます。
+2. Safari の「設定」→「デベロッパ」を開きます。タブがない場合は「詳細」で「Web デベロッパ用の機能を表示」をオンにします。
+3. 「一時的な機能拡張を追加…」（Add Temporary Extension…）をクリックし、認証が求められたら内容を確認します。ダウンロードした ZIP または展開したフォルダを選択します。
+4. 「拡張機能」の一時リストに **KLPF for Safari** が追加されたら、[サイトへのアクセスを許可](#safari-で有効にする)します。
+
+一時追加の項目がない環境では、次の Xcode 版を利用してください。[Apple の一時インストール手順](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)も参照できます。
 
 ### Xcode でアプリを作る
+
+Mac と Xcode、署名に使う Apple Account と Team を用意します。プロジェクトの最小 OS 設定は macOS 15 です。[確認した環境](#動作確認の状況)も参照してください。
 
 1. **ソースコードを開きます。** [このリポジトリの ZIP](https://github.com/labeixna/KLPF-for-Safari/archive/refs/heads/main.zip) を展開し、`KLPF-for-Safari-main` → `Safari` → **`KLPF.xcodeproj`** をダブルクリックします。上の階層にあるファイルも使うため、展開したフォルダは丸ごと残してください。
 2. **署名に使うアカウントを確認します。** 初めて Xcode を使う場合は「Xcode」→「Settings」→「Accounts」または「Apple Accounts」で Apple Account を追加します。すでに Team を選べる場合は次へ進みます。
@@ -215,10 +225,10 @@ KU-LMS上の要素を選択して、文字色・背景色・枠線色を個別�
 
 | 症状 | 確認すること |
 | --- | --- |
-| ZIP を開いてもアプリがない | `manifest.json` や `Safari` フォルダがあればソースコードです。[Xcode の手順](#xcode-でアプリを作る)に進んでください。 |
+| どちらの ZIP か分からない | 一時版には直下に `manifest.json` があります。Xcode 用は展開したフォルダの中に `Safari/KLPF.xcodeproj` があります。どちらもビルド済みアプリは含みません。 |
 | ファイルが見つからずビルドできない | ZIP 全体をもう一度展開し、フォルダ構成を変えずに中の `Safari/KLPF.xcodeproj` を開いてください。 |
-| 以前は使えたのに一覧から消えた | Xcode のビルド出力を削除すると、その中の KLPF.app も消えます。同じプロジェクトを ⌘R で再度ビルドして起動します。 |
-| Safari の拡張機能一覧に出ない | KLPF.app を一度起動してから設定を開き直します。両ターゲットで同じ Team を選んだか、署名のエラーが出ていないかを確認してください。[Apple の実行ガイド](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)も参照してください。 |
+| 以前は使えたのに一覧から消えた | 一時版は Safari 終了時または24時間後に削除されます。Xcode のビルド出力を削除すると、その中の KLPF.app も消えます。同じプロジェクトを ⌘R で再度ビルドして起動します。 |
+| Xcode 版が拡張機能一覧に出ない | KLPF.app を一度起動してから設定を開き直します。両ターゲットで同じ Team を選んだか、署名のエラーが出ていないかを確認してください。[Apple の実行ガイド](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)も参照してください。 |
 | KLPF の設定は開くのにホームが変わらない | Safari で KU-LMS へのアクセスが許可されているか、KLPF の一括スイッチと個別のスイッチが両方オンかを確認し、ホームを再読み込みします。 |
 | 自動ログインが止まった | 手動でログインできることと登録内容を確認します。自動送信の上限に達していた場合は、修正後に自動ログインをオフ→オンにします。連携機能も再度オンにしてください。 |
 | シラバスのボタンがない | 今年度の曜日が決まっている科目か、自動ログインとシラバス表示が有効かを確認します。 |
@@ -229,7 +239,9 @@ KU-LMS上の要素を選択して、文字色・背景色・枠線色を個別�
 
 ## 更新方法
 
-設定画面やホームにある更新案内には本家 Chrome 版へのリンクが含まれます。Safari 版の更新は[このリポジトリの変更履歴](https://github.com/labeixna/KLPF-for-Safari/commits/main/)で確認してください。
+**一時版**は [Safari 版の Releases](https://github.com/labeixna/KLPF-for-Safari/releases) から新しい `KLPF-for-Safari-Temporary.zip` を取得します。古い一時版が残っている場合は Safari の「拡張機能」で削除し、新しい ZIP を追加してください。
+
+**Xcode 版**は以下の手順で更新します。一時版から切り替える場合は、先に一時版を削除してください。設定が引き継がれるかは未確認です。
 
 1. 必要に応じて設定をエクスポートし、安全な場所に保存します。
 2. [最新の ZIP](https://github.com/labeixna/KLPF-for-Safari/archive/refs/heads/main.zip) を新しいフォルダに展開します。Git で管理している場合は手元の変更を確認してから最新版を取り込みます。
@@ -248,6 +260,10 @@ KU-LMS上の要素を選択して、文字色・背景色・枠線色を個別�
 Xcode の最小 OS 設定は macOS 15 です。旧バージョンでの動作、Safari 本体での有効化、大学の実際の認証や各ページでの操作、Google Meet・GAS・Webhook 連携は未検証です。
 
 ## 開発者向け
+
+### 一時インストール用 ZIP の作成
+
+Git で取得したリポジトリのルートで `sh Safari/package-temporary.sh` を実行します。現在のコミット（HEAD）から拡張機能のファイルとライセンスを取り出し、`KLPF-for-Safari-Temporary.zip` を生成して SHA-256 を表示します。未コミットの変更は入りません。
 
 Safari 版はリポジトリ直下の JavaScript、HTML、CSS を Xcode から直接参照します。変更後は KLPF ターゲットをビルドし直し、Safari で対象のページを再読み込みしてください。
 

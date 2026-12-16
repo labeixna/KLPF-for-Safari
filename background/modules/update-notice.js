@@ -10,7 +10,7 @@ import { isVersionNewer } from '../../features/modules/version-utils.js';
 
 const HOME_UPDATE_CHECK_KEY = 'klpf-home-update-check';
 const HOME_UPDATE_NOTICE_DISABLED_KEY = 'hideHomeUpdateNotification';
-const LATEST_RELEASE_API_URL = 'https://api.github.com/repos/SAYUTIM/KLPF/releases/latest';
+const LATEST_RELEASE_API_URL = 'https://api.github.com/repos/labeixna/KLPF-for-Safari/releases?per_page=1';
 
 let noticeQueue = Promise.resolve();
 
@@ -43,8 +43,8 @@ async function claimHomeUpdateNotice() {
     if (updateState.checkedDate !== today) {
         const response = await fetch(LATEST_RELEASE_API_URL, { cache: 'no-store' });
         if (!response.ok) throw new Error(`GitHub Release API: ${response.status}`);
-        const latestRelease = await response.json();
-        const latestVersion = String(latestRelease.tag_name || '').trim();
+        const [latestRelease] = await response.json();
+        const latestVersion = String(latestRelease?.tag_name || '').trim();
         updateState = {
             checkedDate: today,
             latestVersion,

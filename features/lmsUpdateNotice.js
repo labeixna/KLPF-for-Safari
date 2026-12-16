@@ -16,7 +16,7 @@
     const HEADER_TITLE_SELECTOR = '.lms-header-title';
     const HOME_UPDATE_NOTICE_DISABLED_KEY = 'hideHomeUpdateNotification';
     const MINIMUM_NOTICE_SPACE_PX = 260;
-    const RELEASE_URL = 'https://sayutim.github.io/KLPF/#download';
+    const RELEASE_URL = 'https://github.com/labeixna/KLPF-for-Safari#更新方法';
     const NOTICE_DISPLAY_DURATION_MS = 20000;
     const NOTICE_FADE_DURATION_MS = 520;
 
